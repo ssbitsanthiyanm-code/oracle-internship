@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Window & Mouse Events</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 200vh; /* scroll event */
+      color: white;
+    }
+
+    h2 {
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .status {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .box {
+      width: 320px;
+      height: 180px;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      margin: 80px auto;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #333;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      transition: 0.3s;
+      user-select: none;
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🌈 Window & Mouse Events Demo</h2>
+
+  <div class="status" id="statusBox">Waiting for event...</div>
+
+  <div class="box" id="mouseBox">
+    Mouse Events Box
+  </div>
+
+  <script>
+    const status = document.getElementById("statusBox");
+    const box = document.getElementById("mouseBox");
+
+    /* =====================
+       WINDOW EVENTS
+    ===================== */
+
+    window.addEventListener("load", () => {
+      status.innerText = "Window Loaded";
+    });
+
+    window.addEventListener("resize", () => {
+      status.innerText = "Window Resized";
+    });
+
+    window.addEventListener("scroll", () => {
+      status.innerText = "Page Scrolling";
+    });
+
+    window.addEventListener("unload", () => {
+      console.log("Window Unloaded");
+    });
+
+    /* =====================
+       MOUSE EVENTS
+    ===================== */
+
+    box.addEventListener("click", () => {
+      box.innerText = "Click";
+      status.innerText = "Mouse Click";
+    });
+
+    box.addEventListener("dblclick", () => {
+      box.innerText = "Double Click";
+      status.innerText = "Mouse Double Click";
+    });
+
+    box.addEventListener("mousedown", () => {
+      box.innerText = "Mouse Down";
+      status.innerText = "Mouse Down";
+    });
+
+    box.addEventListener("mouseup", () => {
+      box.innerText = "Mouse Up";
+      status.innerText = "Mouse Up";
+    });
+
+    box.addEventListener("mouseover", () => {
+      box.style.background = "linear-gradient(135deg, #a1ffce, #faffd1)";
+      status.innerText = "Mouse Over";
+    });
+
+    box.addEventListener("mouseout", () => {
+      box.style.background = "linear-gradient(135deg, #ff9a9e, #fad0c4)";
+      box.innerText = "Mouse Events Box";
+      status.innerText = "Mouse Out";
+    });
+
+    box.addEventListener("mousemove", () => {
+      status.innerText = "Mouse Moving";
+    });
+
+    box.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      status.innerText = "Right Click (Context Menu)";
+      alert("Right Click Disabled");
+    });
+  </script>
+
+</body>
+</html>
